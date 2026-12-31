@@ -60,5 +60,7 @@ If you want a local model for private experiments, give it its own Hermes profil
 
 - All bots on one Grok Bot account share the same cloud computer, files and logins. Separate bots are not a security boundary. Do not give the crew access to anything you would not give every bot on the account.
 - Anything that needs real isolation, like an experimental local model, gets its own profile with nothing shared, or a separate OS user or container if it must not be able to reach your files at all.
-- Remote access goes over your private network only. No agent UI or runner console is exposed to the public internet.
+- Your own remote access to Hermes, the runner console and your machines goes over your private network only.
+- Hosted bots run in the cloud, so they cannot join your private network. They reach the runner and the notes vault through an authenticated HTTPS address, such as an outbound tunnel from your machine. Your machine opens no inbound port, every request needs a key or sign-in, and the approval console stays private to you. See [Setup](setup.md#how-hosted-bots-reach-your-machines).
+- Lane limits are instructions, not enforcement. Connected apps belong to the account, so a bot told to stay in its lane can technically reach what other bots on the account can reach. Treat access as shared across the crew.
 - Secrets live in a password manager or the platform's secret store, never in notes, chats or repos.

@@ -34,9 +34,9 @@ It is tempting to treat each bot as isolated. On one account they share a comput
 
 Some providers rotate sign-in tokens. Copying a login from one machine to another broke one of them. **Lesson:** sign in separately on each machine.
 
-## Thrown-together work is not worth showing
+## Unfinished work reached me for review
 
-Quick experiments ended up pinned or featured where people could see them. **Lesson:** only show work that is functional, clean and has some character. The same applies to this guide: it describes a setup that runs every day, not a demo.
+Half-done drafts and rough rounds came to me before anyone had checked them. **Lesson:** check and fix known problems before showing results. I only want to see work that is ready.
 
 ## Too many rules
 

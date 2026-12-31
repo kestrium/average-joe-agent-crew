@@ -20,7 +20,7 @@ A routine tells one bot when to run a job: on a schedule, or when something happ
 | Open-points collect | Morgan | Daily, about 30 minutes before the list | Never sends to you; gathers answers |
 | Open-points send | Morgan | Daily, at the time you want the list | At least one item is open |
 | Watcher alert | Warden | Webhook from a local script | The alert matters |
-| Job finished or needs approval | Kit or Morgan | Webhook from the runner | A job needs your approval or failed |
+| Job finished or needs approval | Morgan | Webhook from the runner | A job needs your approval or failed in a way that blocks something you care about |
 | Weekly cleanup | Morgan | Weekly | It found something worth telling you |
 
 Example prompts are in [examples/routines](../examples/routines/).

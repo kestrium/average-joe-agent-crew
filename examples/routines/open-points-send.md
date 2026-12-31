@@ -9,7 +9,7 @@
 ```
 Send me today's open points.
 
-Read the open-points summary note written by the collect routine.
+Read the open-points summary note written by the collect routine. Check its date. If it is not from today, the collection did not run: collect the open points yourself, one question per specialist, before sending.
 The specialists' answers to Morgan are the source. Shared files are only a backup if an answer is missing.
 
 Remove anything I already answered.

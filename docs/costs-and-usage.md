@@ -35,6 +35,19 @@ If you do need to raise a cloud spending cap, raise it a little at a time and fi
 
 Start any paid tier at the lowest level. Upgrade only when there is a clear reason, and know what the upgrade buys. Slower is fine for your own builds. Anything that makes things slower for other people is a different decision.
 
+## A worked example
+
+These are made-up numbers to show the math, not measurements.
+
+| Routine | Before | Runs per day | After | Runs per day |
+|---|---|---|---|---|
+| Runner job watch | Every 15 minutes, all day | 96 | Webhook when a job finishes or fails | Only when a job ends |
+| Machine health | Hourly, all day | 24 | Local script, webhook on failure | Only when a check fails |
+| Daily list | Daily | 1 | Daily, silent when empty | 1 |
+| Bot replies | Thanks and confirmations | Several per exchange | One round trip | 1 per question |
+
+The two polling routines alone were 120 runs a day. After the change they run only when something happens.
+
 ## A simple weekly check
 
 Once a week, look at:
@@ -44,3 +57,9 @@ Once a week, look at:
 - Any routine that ran more than once a day.
 
 Then change one thing.
+
+## Further reading
+
+- Grok Bot docs, [Skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations)
+- Grok Bot docs, [Routine triggers](https://docs.grok.com/grok-bot/routine-triggers), including webhooks
+- Hermes Agent, [desktop app](https://hermes-agent.nousresearch.com/desktop)

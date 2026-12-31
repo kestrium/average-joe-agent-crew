@@ -2,7 +2,7 @@
 
 How one regular person with a couple of computers they already own runs a small crew of AI agents: a Hermes agent for hands-on work, a manager bot and a few specialist bots in Grok Bot, one watcher, and two shared pieces underneath, a notes vault the agents all read and a runner that drives coding agents on another machine.
 
-This is a guide, not a product. Nothing here installs itself. It is the pattern I actually run day to day, written down with the names, machines and accounts swapped for generic ones, plus the example configs and routine prompts that make it work.
+This is a guide, not a product. Nothing here installs itself. It is the pattern I run day to day, written down with the names, machines and accounts swapped for generic ones, plus the example configs and routine prompts that make it work.
 
 Companion repos:
 
@@ -42,14 +42,15 @@ flowchart TB
   subgraph desk [Your desktop]
     H[Hermes agent]
     RR[Rocket Runner]
+  AP{Held for approval}
     CA1[Claude Code job]
     CA2[Codex job]
   end
 
   subgraph mini [Your always-on mini PC]
     RB[(RocketBrain notes vault)]
-    LC[Local health checks and mail watcher]
   end
+  LC[Local health checks on the desktop and mini PC]
 
   Me <--> M
   M -- one question, one answer --> S1 & S2 & S3
@@ -60,10 +61,22 @@ flowchart TB
   M -- start or steer a job --> RR
   H -- start or steer a job --> RR
   RR --> CA1 & CA2
+  CA1 & CA2 -. risky action .-> AP
+  AP -- approve or deny --> Me
   M & S1 & S2 & S3 & H & CA1 & CA2 <-- read and add notes --> RB
 ```
 
 The arrows matter more than the boxes. Specialists never message you directly, bots never chat back and forth for fun, and the watcher only speaks when a check fails.
+
+## The 30-minute version
+
+If you want to try the shape before building all of it:
+
+1. Make a folder of Markdown notes with one file of standing rules: how you want answers written, and what always needs your yes.
+2. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Tell it to check the notes before planning and to write decisions there.
+3. Add one daily routine that asks the manager to list what is waiting on you, and to send nothing if nothing is.
+
+That alone fixes lost decisions and the "is anything waiting on me?" problem. Add specialists, the watcher, Hermes and the runner when you feel the need for them.
 
 ## What you need
 
@@ -74,12 +87,13 @@ The arrows matter more than the boxes. Specialists never message you directly, b
 | RocketBrain | A folder of Markdown notes, reachable over MCP | Can start as a plain git repo of notes |
 | Rocket Runner | A small server on your desktop that runs coding agent jobs | Approval gates on pushes, merges, deploys and migrations |
 | Two machines | A desktop that does the heavy work, and a small always-on machine | A laptop plus an old mini PC is enough |
-| A private network | A mesh VPN between your devices | So remote access never opens a port to the internet |
+| A private network | A mesh VPN between your devices | So you can reach your machines remotely without opening a port to the internet |
 
 You can start with less. The manager bot plus a notes folder already gets you most of the benefit.
 
 ## Start here
 
+0. [The 30-minute version](#the-30-minute-version): the smallest setup that is still useful.
 1. [Architecture](docs/architecture.md): the roles, what each one owns, and why the crew is shaped this way.
 2. [Setup](docs/setup.md): step by step, from an empty account to the daily rollup.
 3. [The crew](docs/crew.md): example bot profiles you can paste and adapt.
@@ -92,7 +106,7 @@ You can start with less. The manager bot plus a notes folder already gets you mo
 
 ## A day with the crew
 
-- **Morning.** Local scripts on the mini PC have been checking disk, services and important mail all night. Nothing failed, so no bot was woken and nothing reached you.
+- **Morning.** Local scripts on the desktop and the mini PC have been checking disk, services and important mail all night. Nothing failed, so no bot was woken and nothing reached you.
 - **Late morning.** The manager bot asks each specialist once: "anything waiting on the owner?" Each answers once with a short list or "none".
 - **Noon.** The manager sends you one list, one line per item. If nothing is open, it sends nothing.
 - **Afternoon.** You ask the manager to fix a bug in a side project. It starts a runner job on the desktop. The coding agent works in its own branch, and when it wants to merge, the runner holds it for your approval.
