@@ -1,0 +1,16 @@
+# Example MCP server entries for Hermes.
+# Put them in the MCP section of your Hermes config for the profile that should have them.
+# Never commit real tokens. Use environment variables or your secret store.
+
+mcp_servers:
+  notes:
+    # RocketBrain MCP server, or any MCP server over your notes folder
+    url: https://<notes-server-on-your-private-network>/mcp
+    headers:
+      Authorization: Bearer ${NOTES_MCP_TOKEN}
+
+  runner:
+    # Rocket Runner MCP endpoint, reachable over your private network
+    url: https://<runner-on-your-private-network>/mcp
+    headers:
+      Authorization: Bearer ${RUNNER_MCP_TOKEN}

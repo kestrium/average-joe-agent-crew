@@ -1,0 +1,103 @@
+# The Average Joe Agent Crew
+
+How one regular person with a couple of computers they already own runs a small crew of AI agents: a Hermes agent for hands-on work, a manager bot and a few specialist bots in Grok Bot, one watcher, and two shared pieces underneath, a notes vault the agents all read and a runner that drives coding agents on another machine.
+
+This is a guide, not a product. Nothing here installs itself. It is the pattern I actually run day to day, written down with the names, machines and accounts swapped for generic ones, plus the example configs and routine prompts that make it work.
+
+Companion repos:
+
+- [RocketBrain](../rocketbrain): the shared memory. A folder of Markdown notes plus a small MCP server so every agent can search it, read it and add to it.
+- [Rocket Runner](../rocket-runner): the desktop runner. Lets a bot start and steer coding agents (Claude Code, Codex and others) on one of your own machines, with approval gates on anything risky.
+
+> The companion links are placeholders until those two repos are published. See [docs/companions.md](docs/companions.md).
+
+## The problem
+
+One chat assistant is great until you ask it to do ten things. Then it forgets what it decided last week, it burns usage checking things that never change, and you end up as the router: copying status from one chat into another and asking "is anything waiting on me?"
+
+The fix that worked for me was not a smarter model. It was a shape:
+
+1. **One bot talks to me.** A manager bot takes my requests, hands work out, and brings back one answer.
+2. **Specialists own lanes.** Each specialist bot has one area and keeps its own list of what is waiting on me.
+3. **One watcher, and it stays quiet.** Health checks run as plain scripts on my own machines and only wake a bot when something is wrong.
+4. **Memory lives outside the chats.** Decisions, project state and lessons go in a notes vault every agent can reach.
+5. **Heavy work runs on machines I own.** Coding agents run on my desktop through the runner, not on paid cloud minutes.
+6. **Anything irreversible waits for me.** Money, sending or posting as me, deleting, and production changes need my yes.
+
+## How it fits together
+
+```mermaid
+flowchart TB
+  Me([You, from phone or laptop])
+
+  subgraph gb [Grok Bot]
+    M[Manager bot]
+    S1[Specialist: inbox and calendar]
+    S2[Specialist: projects and builds]
+    S3[Specialist: research]
+    W[Watcher bot]
+    R1[[Daily open-points rollup]]
+  end
+
+  subgraph desk [Your desktop]
+    H[Hermes agent]
+    RR[Rocket Runner]
+    CA1[Claude Code job]
+    CA2[Codex job]
+  end
+
+  subgraph mini [Your always-on mini PC]
+    RB[(RocketBrain notes vault)]
+    LC[Local health checks and mail watcher]
+  end
+
+  Me <--> M
+  M -- one question, one answer --> S1 & S2 & S3
+  S1 & S2 & S3 -. open points .-> R1
+  R1 --> M
+  LC -- webhook, only on a problem --> W
+  W -- only when it matters --> M
+  M -- start or steer a job --> RR
+  H -- start or steer a job --> RR
+  RR --> CA1 & CA2
+  M & S1 & S2 & S3 & H & CA1 & CA2 <-- read and add notes --> RB
+```
+
+The arrows matter more than the boxes. Specialists never message you directly, bots never chat back and forth for fun, and the watcher only speaks when a check fails.
+
+## What you need
+
+| Piece | What it is | Notes |
+|---|---|---|
+| Grok Bot | Hosted bots with chat, routines, event triggers and bot-to-bot messages | The manager, specialists and watcher live here |
+| Hermes | Open-source agent from Nous Research, as a desktop app or CLI | Your hands-on agent on the desktop, with its own memory and skills |
+| RocketBrain | A folder of Markdown notes, reachable over MCP | Can start as a plain git repo of notes |
+| Rocket Runner | A small server on your desktop that runs coding agent jobs | Approval gates on pushes, merges, deploys and migrations |
+| Two machines | A desktop that does the heavy work, and a small always-on machine | A laptop plus an old mini PC is enough |
+| A private network | A mesh VPN between your devices | So remote access never opens a port to the internet |
+
+You can start with less. The manager bot plus a notes folder already gets you most of the benefit.
+
+## Start here
+
+1. [Architecture](docs/architecture.md): the roles, what each one owns, and why the crew is shaped this way.
+2. [Setup](docs/setup.md): step by step, from an empty account to the daily rollup.
+3. [The crew](docs/crew.md): example bot profiles you can paste and adapt.
+4. [Routines](docs/routines.md): the routine prompts, and how to keep them cheap.
+5. [Bot messaging](docs/messaging.md): the one-round-trip rule.
+6. [Watching and alerts](docs/watching.md): one watcher, local checks, quiet by default.
+7. [Approvals and safety](docs/approvals-and-safety.md): what always waits for you.
+8. [Costs and usage](docs/costs-and-usage.md): where usage goes and how to keep it down.
+9. [Lessons learned](docs/lessons-learned.md): the mistakes behind these rules.
+
+## A day with the crew
+
+- **Morning.** Local scripts on the mini PC have been checking disk, services and important mail all night. Nothing failed, so no bot was woken and nothing reached you.
+- **Late morning.** The manager bot asks each specialist once: "anything waiting on the owner?" Each answers once with a short list or "none".
+- **Noon.** The manager sends you one list, one line per item. If nothing is open, it sends nothing.
+- **Afternoon.** You ask the manager to fix a bug in a side project. It starts a runner job on the desktop. The coding agent works in its own branch, and when it wants to merge, the runner holds it for your approval.
+- **Evening.** A decision you made in chat gets written to the notes vault, so tomorrow Hermes, the manager and the coding agents all know it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
