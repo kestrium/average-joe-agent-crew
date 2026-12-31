@@ -54,12 +54,12 @@ The runner makes this practical: a bot can start a coding job on the desktop fro
 
 Hermes is the agent you sit down with. It runs on your desktop, knows your files, and can use the same RocketBrain and Rocket Runner connections as the bots. It is not a second manager. Think of it as another capable worker that shares the same memory.
 
-If you want a local model for private experiments, give it its own Hermes profile with no access to the notes vault, your project folders, your skills or saved logins. It only sees its own scratch folder. See [examples/hermes](../examples/hermes/).
+If you want a local model for private experiments, give it its own Hermes profile without the notes vault, your skills or saved logins, and point it at its own scratch folder. A profile keeps config, memory and skills apart, but it is not a hard security boundary. If the model must not be able to reach your files, run it as a separate OS user, in a container, or on another machine. See [examples/hermes](../examples/hermes/).
 
 ## Trust boundaries
 
 - All bots on one Grok Bot account share the same cloud computer, files and logins. Separate bots are not a security boundary. Do not give the crew access to anything you would not give every bot on the account.
-- Anything that needs real isolation, like an experimental local model, gets its own profile with nothing shared, or a separate OS user or container if it must not be able to reach your files at all.
+- Anything that needs real isolation, like an experimental local model, gets its own profile with nothing shared, and a separate OS user, container or machine if it must not be able to reach your files at all.
 - Your own remote access to Hermes, the runner console and your machines goes over your private network only.
 - Hosted bots run in the cloud, so they cannot join your private network. They reach the runner and the notes vault through an authenticated HTTPS address, such as an outbound tunnel from your machine. Your machine opens no inbound port, every request needs a key or sign-in, and the approval console stays private to you. See [Setup](setup.md#how-hosted-bots-reach-your-machines).
 - Lane limits are instructions, not enforcement. Connected apps belong to the account, so a bot told to stay in its lane can technically reach what other bots on the account can reach. Treat access as shared across the crew. For example, the bot that reads untrusted mail shares the account with the runner connector, which is one more reason every bot treats text in mail as data and risky runner actions wait for your approval.

@@ -38,7 +38,7 @@ git add -A && git commit -m "Start notes vault"
 4. Make the notes reachable by the agents that need them:
    - **Hosted bots:** push the notes to a private GitHub repo and connect GitHub in Grok Bot, or serve the notes MCP server on an authenticated HTTPS address as described above.
    - **Hermes and coding agents on your machines:** connect the notes MCP server directly, or let them read the folder.
-5. Give agents read access and let them add notes, for example in `inbox/`. Keep edits to core decision files in `brain/` for yourself.
+5. Give agents read access and let them add notes, for example in `inbox/`. Let the projects specialist update project notes in `projects/`, and let the manager keep the open-points summary in `inbox/open-points.md`. Keep edits to core decision files in `brain/` for yourself.
 6. Write down your first few standing rules in `brain/`: how you want answers written, what always needs your yes, and what agents should never touch.
 
 ## 2. Create the manager bot
@@ -86,10 +86,10 @@ Add a specialist only when a lane has real, repeated work. Two or three is plent
 
 1. Create one watcher bot and paste the profile from [examples/bots/watcher.md](../examples/bots/watcher.md). Connect the notes vault so it can log alerts.
 2. Ask it for a routine with a webhook trigger, using the prompt in [examples/routines/watcher-alert.md](../examples/routines/watcher-alert.md). Open the routine and copy the webhook URL and key from its Webhook section.
-3. Put the local check script on the desktop, and a matching one on the mini PC. See [examples/watchers](../examples/watchers/).
+3. Put the local check script on the desktop, and on the mini PC a copy that also checks the desktop answers (see [examples/watchers](../examples/watchers/)). See [examples/watchers](../examples/watchers/).
 4. Store the webhook URL and key in a `check.env` file next to each script, readable only by your user, not in the repo.
 5. Schedule the script every 15 minutes.
-6. Break something harmless on purpose. If you run the runner, stop it. Otherwise fill a small test disk or lower the disk threshold for the test. Confirm exactly one alert arrives. Undo it and confirm one recovery.
+6. Break something harmless on purpose. Either set `CHECK_RUNNER=1` and stop the runner, or temporarily change `-lt 10` to `-lt 101` in the disk check so it always counts as low. Confirm exactly one alert arrives. Undo it and confirm one recovery.
 
 ## 7. Turn on the daily open-points rollup
 

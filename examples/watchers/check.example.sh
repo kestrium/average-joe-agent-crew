@@ -71,7 +71,9 @@ report() {
 disk="/"
 [ "$(uname)" = "Darwin" ] && [ -d /System/Volumes/Data ] && disk="/System/Volumes/Data"
 free_pct="$(df -P "$disk" | awk 'NR==2 {gsub("%","",$5); print 100-$5}')"
-if [ "$free_pct" -lt 10 ]; then
+if ! [[ "$free_pct" =~ ^[0-9]+$ ]]; then
+  report disk failing "could not read free space on $disk"
+elif [ "$free_pct" -lt 10 ]; then
   report disk failing "Only ${free_pct}% free on $disk"
 else
   report disk ok "${free_pct}% free on $disk"

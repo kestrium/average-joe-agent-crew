@@ -75,7 +75,7 @@ The arrows matter more than the boxes. Specialists never message you directly, b
 If you want to try the shape before building all of it:
 
 1. Make a private GitHub repo of Markdown notes, with one file of standing rules: how you want answers written, and what always needs your yes. A hosted bot can reach a private repo through its GitHub connection. A plain folder on your computer works too, but only for agents on that computer, like Hermes.
-2. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Connect GitHub, and tell it to check the notes repo before planning and to write decisions there.
+2. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Delete the lines about specialists, Warden, Hermes and the runner for now. Connect GitHub, and tell it to check the notes repo before planning and to write decisions there.
 3. Add one daily routine that asks the manager to list what is waiting on you, and to send nothing if nothing is.
 
 That alone fixes lost decisions and the "is anything waiting on me?" problem. Add specialists, the watcher, Hermes and the runner when you feel the need for them.

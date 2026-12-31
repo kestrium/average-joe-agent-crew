@@ -28,7 +28,7 @@ Approved work sat waiting because a bot asked for approval a second time. **Less
 
 ## Separate bots felt like separate security, and were not
 
-It is tempting to treat each bot as isolated. On one account they share a computer, files and logins. **Lesson:** isolation comes from separate profiles, accounts or machines, not from separate bot names.
+It is tempting to treat each bot as isolated. On one account they share a computer, files and logins. **Lesson:** isolation comes from separate accounts, OS users, containers or machines, not from separate bot names.
 
 ## Copying a sign-in between machines signed one out
 
