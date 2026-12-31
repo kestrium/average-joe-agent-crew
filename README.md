@@ -2,14 +2,14 @@
 
 How one regular person with a couple of computers they already own runs a small crew of AI agents: a Hermes agent for hands-on work, a manager bot and a few specialist bots in Grok Bot, one watcher, and two shared pieces underneath, a notes vault the agents all read and a runner that drives coding agents on another machine.
 
-This is a guide, not a product. Nothing here installs itself. It is the pattern I run day to day, written down with the names, machines and accounts swapped for generic ones, plus the example configs and routine prompts that make it work.
+This is a guide, not a product. Nothing here installs itself. It is the pattern I run day to day, written down with the names, machines and accounts swapped for generic ones, plus the example configs and routine prompts that make it work. [From my setup](docs/from-my-setup.md) shows redacted records from it.
 
 Companion repos:
 
-- [RocketBrain](../rocketbrain): the shared memory. A folder of Markdown notes plus a small MCP server so every agent can search it, read it and add to it.
-- [Rocket Runner](../rocket-runner): the desktop runner. Lets a bot start and steer coding agents (Claude Code, Codex and others) on one of your own machines, with approval gates on anything risky.
+- [RocketBrain](https://github.com/kestrium/rocketbrain-template): the shared memory. A folder of Markdown notes plus a small MCP server so every agent can search it, read it and add to it.
+- [Rocket Runner](https://github.com/kestrium/rocket-runner): the desktop runner. Lets a bot start and steer coding agents (Claude Code, Codex and others) on one of your own machines, with approval gates on anything risky.
 
-> The companion links are placeholders until those two repos are published. See [docs/companions.md](docs/companions.md).
+> **TODO:** The companion links above need a final check once those two repos are published. See [docs/companions.md](docs/companions.md) for the exact lines to update.
 
 ## The problem
 
@@ -74,9 +74,10 @@ The arrows matter more than the boxes. Specialists never message you directly, b
 
 If you want to try the shape before building all of it:
 
-1. Make a private GitHub repo of Markdown notes, with one file of standing rules: how you want answers written, and what always needs your yes. A hosted bot can reach a private repo through its GitHub connection. A plain folder on your computer works too, but only for agents on that computer, like Hermes.
-2. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Delete the lines about specialists, Warden, Hermes and the runner for now. Connect GitHub, and tell it to check the notes repo before planning and to write decisions there.
-3. Add one daily routine that asks the manager to list what is waiting on you, and to send nothing if nothing is.
+1. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Delete the lines about specialists, Warden, Hermes and the runner for now.
+2. Choose a private place for Markdown notes that the bot can both read and write, such as a folder in the shared workspace on the bots' cloud computer, or a private notes or storage service you connect. Write one file of standing rules: how you want answers written, and what always needs your yes.
+3. Tell the manager to check those notes before planning and to write decisions there. Ask it to read the rules and add a test note, and confirm that both work.
+4. Add one daily routine that asks the manager to list what is waiting on you, and to send nothing if nothing is.
 
 That alone fixes lost decisions and the "is anything waiting on me?" problem. Add specialists, the watcher, Hermes and the runner when you feel the need for them.
 
@@ -105,6 +106,7 @@ You can start with less. The manager bot plus a notes folder already gets you mo
 7. [Approvals and safety](docs/approvals-and-safety.md): what always waits for you.
 8. [Costs and usage](docs/costs-and-usage.md): where usage goes and how to keep it down.
 9. [Lessons learned](docs/lessons-learned.md): the mistakes behind these rules.
+10. [From my setup](docs/from-my-setup.md): redacted health check and job records.
 
 ## A day with the crew
 

@@ -4,7 +4,7 @@ Each rule in this guide came from something going wrong. Here are the ones worth
 
 ## Monitoring by polling burned a week of usage in days
 
-Hourly and every-15-minute checks by bots spent usage around the clock, mostly to find nothing. Moving checks into local scripts that call a webhook only on problems fixed it. **Lesson:** bots should be woken by problems, not by clocks.
+Frequent checks by bots spent usage around the clock, mostly to find nothing. In my December 2026 audit, one reply-alert routine and one 15-minute job watch together used about 35 to 40% of my Grok Bot usage. Moving checks into local scripts that call a webhook only on problems fixed it. **Lesson:** bots should be woken by problems, not by clocks.
 
 ## Polite bots were expensive bots
 

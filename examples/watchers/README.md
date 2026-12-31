@@ -19,7 +19,7 @@ Each alert is a JSON body like this:
 ## Running it
 
 - Run it every 15 minutes from cron, launchd or Task Scheduler. Local runs do not spend bot usage.
-- Store `WATCHER_WEBHOOK_URL` and `WATCHER_WEBHOOK_SECRET` outside the repo. Scheduled jobs usually do not load your shell profile, so the script also reads a `check.env` file next to it. Keep that file readable only by your user, and never commit it. The webhook URL and its `Authorization: Bearer` key are shown in the routine's Webhook section.
+- Store `WATCHER_WEBHOOK_URL` and `WATCHER_WEBHOOK_SECRET` outside the repo. Scheduled jobs usually do not load your shell profile, so the script also reads a `check.env` file next to it. Keep that file readable only by your user, and never commit it. The webhook URL and the full `Authorization: Bearer <key>` header are shown in the routine's **Webhook** section ([docs](https://docs.grok.com/grok-bot/routine-triggers)).
 
 ```sh
 # check.env
