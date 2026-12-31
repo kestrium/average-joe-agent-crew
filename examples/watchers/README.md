@@ -26,6 +26,7 @@ Each alert is a JSON body like this:
 WATCHER_WEBHOOK_URL="https://<webhook url from the routine>"
 WATCHER_WEBHOOK_SECRET="<key from the routine>"
 MACHINE_LABEL="desktop"   # change to the name of the machine this copy runs on
+# DESKTOP_PRIVATE_HOST="<desktop address on your private network>"   # mini PC copy only
 # On a Mac, Homebrew tools like jq may not be on the scheduler's PATH:
 # PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 ```
