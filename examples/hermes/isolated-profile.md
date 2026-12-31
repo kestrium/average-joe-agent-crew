@@ -8,7 +8,7 @@ Hermes keeps separate profiles, each with its own home folder, config, memory an
 
 ## Steps
 
-1. Create a new profile, for example `local-lab`, with `hermes profile create local-lab --no-credentials`, so it gets its own home folder and does not copy your keys and model. A plain create seeds the new profile with the current agent's API keys and model.
+1. Create a new profile, for example `local-lab`, with `hermes profile create local-lab --no-credentials --no-skills`. It gets its own home folder, copies no API keys, logins or model, and starts with no bundled skills. Checked against Hermes Agent 1.1.2.
 2. In that profile, add only the local model as a provider. Do not add your cloud sign-ins.
 3. Do not connect the notes vault or the runner MCP servers to this profile.
 4. Do not copy your skills into it.

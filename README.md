@@ -42,7 +42,7 @@ flowchart TB
   subgraph desk [Your desktop]
     H[Hermes agent]
     RR[Rocket Runner]
-  AP{Held for approval}
+    AP{Held for approval}
     CA1[Claude Code job]
     CA2[Codex job]
   end
@@ -58,6 +58,8 @@ flowchart TB
   R1 --> M
   LC -- webhook, only on a problem --> W
   W -- only when it matters --> M
+  W -. log alerts .-> RB
+  Me <-. at the desk .-> H
   M -- start or steer a job --> RR
   H -- start or steer a job --> RR
   RR --> CA1 & CA2
@@ -72,8 +74,8 @@ The arrows matter more than the boxes. Specialists never message you directly, b
 
 If you want to try the shape before building all of it:
 
-1. Make a folder of Markdown notes with one file of standing rules: how you want answers written, and what always needs your yes.
-2. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Tell it to check the notes before planning and to write decisions there.
+1. Make a private GitHub repo of Markdown notes, with one file of standing rules: how you want answers written, and what always needs your yes. A hosted bot can reach a private repo through its GitHub connection. A plain folder on your computer works too, but only for agents on that computer, like Hermes.
+2. Create one manager bot in Grok Bot and give it the [manager profile](examples/bots/manager.md). Connect GitHub, and tell it to check the notes repo before planning and to write decisions there.
 3. Add one daily routine that asks the manager to list what is waiting on you, and to send nothing if nothing is.
 
 That alone fixes lost decisions and the "is anything waiting on me?" problem. Add specialists, the watcher, Hermes and the runner when you feel the need for them.
@@ -106,7 +108,7 @@ You can start with less. The manager bot plus a notes folder already gets you mo
 
 ## A day with the crew
 
-- **Morning.** Local scripts on the desktop and the mini PC have been checking disk, services and important mail all night. Nothing failed, so no bot was woken and nothing reached you.
+- **Morning.** Local scripts on the desktop and the mini PC have been checking disk, services and whether each machine answers all night. Nothing failed, so no bot was woken and nothing reached you.
 - **Late morning.** The manager bot asks each specialist once: "anything waiting on the owner?" Each answers once with a short list or "none".
 - **Noon.** The manager sends you one list, one line per item. If nothing is open, it sends nothing.
 - **Afternoon.** You ask the manager to fix a bug in a side project. It starts a runner job on the desktop. The coding agent works in its own branch, and when it wants to merge, the runner holds it for your approval.

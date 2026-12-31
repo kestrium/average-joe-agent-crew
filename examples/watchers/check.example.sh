@@ -3,45 +3,67 @@
 # Scheduler every 15 minutes. A local run spends no bot usage, and it calls
 # the watcher's webhook only when a check changes state.
 #
-# Needs: curl, jq, and bash 4 or newer (macOS ships bash 3.2; install a newer
-# bash with Homebrew and run this with it).
-# Secrets come from the environment, never from this file:
+# Needs: curl and jq.
+# Secrets come from the environment or a local env file, never from this repo:
 #   WATCHER_WEBHOOK_URL, WATCHER_WEBHOOK_SECRET
-# Optional: MACHINE_LABEL (defaults to the hostname), RUNNER_PORT
+# Optional: MACHINE_LABEL (defaults to the hostname), CHECK_RUNNER=1,
+#           RUNNER_HEALTH_URL (defaults to http://127.0.0.1:8787/health)
 
 set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+# Scheduled jobs often do not load your shell profile, so allow a local env file.
+[ -f "$HERE/check.env" ] && . "$HERE/check.env"
+
 STATE_DIR="${STATE_DIR:-$HOME/.local/state/crew-check}"
 mkdir -p "$STATE_DIR"
 LABEL="${MACHINE_LABEL:-$(hostname)}"
 
-# Sends one alert. Returns non-zero if the webhook did not accept it.
+: "${WATCHER_WEBHOOK_URL:?set WATCHER_WEBHOOK_URL}"
+: "${WATCHER_WEBHOOK_SECRET:?set WATCHER_WEBHOOK_SECRET}"
+command -v jq >/dev/null || { echo "jq is required" >&2; exit 1; }
+
+# Sends one alert. Returns non-zero if the body cannot be built or the
+# webhook did not accept it.
 notify() {
-  local check="$1" state="$2" detail="$3" since="$4"
+  local check="$1" state="$2" detail="$3" since="$4" body
+  body="$(jq -n --arg c "$check" --arg s "$state" --arg d "$detail" \
+          --arg t "$since" --arg m "$LABEL" \
+          '{check:$c, state:$s, detail:$d, since:$t, machine:$m}')" || return 1
+  [ -n "$body" ] || return 1
   curl -fsS -m 10 -X POST "$WATCHER_WEBHOOK_URL" \
     -H "Authorization: Bearer $WATCHER_WEBHOOK_SECRET" \
     -H "Content-Type: application/json" \
-    -d "$(jq -n --arg c "$check" --arg s "$state" --arg d "$detail" \
-          --arg t "$since" --arg m "$LABEL" \
-          '{check:$c, state:$s, detail:$d, since:$t, machine:$m}')" >/dev/null
+    -d "$body" >/dev/null
 }
 
 # Report only on a change of state, so one problem sends one alert.
-# State is saved only after the webhook accepts the alert, so a failed
-# delivery is retried on the next run.
+# The time a state started is saved when it is first seen, so a retried
+# alert still reports when the problem began. The saved state changes only
+# after the webhook accepts the alert, so a failed delivery is retried.
 report() {
   local check="$1" state="$2" detail="$3"
-  local file="$STATE_DIR/$check" since_file="$STATE_DIR/$check.since"
+  local file="$STATE_DIR/$check" pend="$STATE_DIR/$check.pending"
   local last="ok"
   [ -f "$file" ] && last="$(cat "$file")"
-  if [ "$state" != "$last" ]; then
-    local since
+  if [ "$state" = "$last" ]; then
+    rm -f "$pend"
+    return
+  fi
+  local since=""
+  if [ -f "$pend" ]; then
+    local pstate
+    pstate="$(cut -d' ' -f1 "$pend")"
+    [ "$pstate" = "$state" ] && since="$(cut -d' ' -f2 "$pend")"
+  fi
+  if [ -z "$since" ]; then
     since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    local sent="$state"
-    [ "$state" = "ok" ] && sent="recovered"
-    if notify "$check" "$sent" "$detail" "$since"; then
-      echo "$state" > "$file"
-      echo "$since" > "$since_file"
-    fi
+    echo "$state $since" > "$pend"
+  fi
+  local sent="$state"
+  [ "$state" = "ok" ] && sent="recovered"
+  if notify "$check" "$sent" "$detail" "$since"; then
+    echo "$state" > "$file"
+    rm -f "$pend"
   fi
 }
 
@@ -55,10 +77,12 @@ else
   report disk ok "${free_pct}% free on $disk"
 fi
 
-# Check 2: the runner's local status endpoint answers.
-# Change the path and port to match your runner.
-if curl -fsS -m 5 -o /dev/null "http://127.0.0.1:${RUNNER_PORT:-8787}/health"; then
-  report runner ok "runner responding"
-else
-  report runner failing "runner not responding on localhost"
+# Check 2: the runner's local status endpoint answers. Only if you run one.
+# Change the URL to match your runner.
+if [ "${CHECK_RUNNER:-0}" = "1" ]; then
+  if curl -fsS -m 5 -o /dev/null "${RUNNER_HEALTH_URL:-http://127.0.0.1:8787/health}"; then
+    report runner ok "runner responding"
+  else
+    report runner failing "runner not responding"
+  fi
 fi

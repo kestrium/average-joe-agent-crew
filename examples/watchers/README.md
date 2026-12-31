@@ -1,6 +1,6 @@
 # Local check scripts
 
-`check.example.sh` is a small example for the desktop. It checks disk space and whether the runner responds, and calls the watcher's webhook only when a check changes state, so one problem sends one alert and one recovery.
+`check.example.sh` is a small example for the desktop. It checks disk space and, if you set `CHECK_RUNNER=1`, whether the runner responds, and calls the watcher's webhook only when a check changes state, so one problem sends one alert and one recovery.
 
 Each alert is a JSON body like this:
 
@@ -19,8 +19,8 @@ Each alert is a JSON body like this:
 ## Running it
 
 - Run it every 15 minutes from cron, launchd or Task Scheduler. Local runs do not spend bot usage.
-- Store `WATCHER_WEBHOOK_URL` and `WATCHER_WEBHOOK_SECRET` in the machine's environment or secret store, not in the repo. The webhook URL and its `Authorization: Bearer` key are shown in the routine's Webhook section.
-- Change the runner's health path and port to match your runner.
+- Store `WATCHER_WEBHOOK_URL` and `WATCHER_WEBHOOK_SECRET` outside the repo. Scheduled jobs usually do not load your shell profile, so the script also reads a `check.env` file next to it. Keep that file readable only by your user, and never commit it. The webhook URL and its `Authorization: Bearer` key are shown in the routine's Webhook section.
+- Set `CHECK_RUNNER=1` only if you run a runner, and set `RUNNER_HEALTH_URL` to its local status address.
 - On Windows, the same logic works as a PowerShell script run by Task Scheduler.
 
 ## Who watches the watcher
