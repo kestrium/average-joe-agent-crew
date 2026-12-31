@@ -86,7 +86,7 @@ Add a specialist only when a lane has real, repeated work. Two or three is plent
 
 1. Create one watcher bot and paste the profile from [examples/bots/watcher.md](../examples/bots/watcher.md). Connect the notes vault so it can log alerts.
 2. Ask it for a routine with a webhook trigger, using the prompt in [examples/routines/watcher-alert.md](../examples/routines/watcher-alert.md). Open the routine and copy the webhook URL and key from its Webhook section.
-3. Put the local check script on the desktop, and on the mini PC a copy that also checks the desktop answers (see [examples/watchers](../examples/watchers/)). See [examples/watchers](../examples/watchers/).
+3. Put the local check script on the desktop, and on the mini PC a copy that also checks the desktop answers (see [examples/watchers](../examples/watchers/)).
 4. Store the webhook URL and key in a `check.env` file next to each script, readable only by your user, not in the repo.
 5. Schedule the script every 15 minutes.
 6. Break something harmless on purpose. Either set `CHECK_RUNNER=1` and stop the runner, or temporarily change `-lt 10` to `-lt 101` in the disk check so it always counts as low. Confirm exactly one alert arrives. Undo it and confirm one recovery.
