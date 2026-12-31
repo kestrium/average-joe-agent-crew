@@ -9,8 +9,6 @@ Companion repos:
 - [RocketBrain](https://github.com/kestrium/rocketbrain-template): the shared memory. A folder of Markdown notes plus a small MCP server so every agent can search it, read it and add to it.
 - [Rocket Runner](https://github.com/kestrium/rocket-runner): the desktop runner. Lets a bot start and steer coding agents (Claude Code, Codex and others) on one of your own machines, with approval gates on anything risky.
 
-> **TODO:** The companion links above need a final check once those two repos are published. See [docs/companions.md](docs/companions.md) for the exact lines to update.
-
 ## The problem
 
 One chat assistant is great until you ask it to do ten things. Then it forgets what it decided last week, it burns usage checking things that never change, and you end up as the router: copying status from one chat into another and asking "is anything waiting on me?"
